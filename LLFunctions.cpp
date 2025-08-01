@@ -9,7 +9,7 @@ class Node{
 
     Node(int value){
         data = value;
-        next = NULL;
+        next = nullptr;
     }
 };
 
@@ -20,31 +20,34 @@ class LinkedList{
 
     public:
     LinkedList(){
-        head = NULL;
+        head = nullptr;
     }
 
+    //append-add node at end
     void append(T value){
         Node<T>* newNode = new Node<T>(value);
-        if(head==NULL){
+        if(head==nullptr){
             head = newNode;
         }
         else{
             Node<T>* temp = head;
-            while(temp->next != NULL){
+            while(temp->next != nullptr){
                 temp = temp->next;
             }
             temp->next = newNode;
         }
     }
 
+    //prepend-add node at beginning
     void prepend(T value){
         Node<T>* newNode = new Node<T>(value);
         newNode->next = head;
         head = newNode;
     }
 
+    //remove- delete a specific value node
     void remove(T value){
-        if(head == NULL)
+        if(head == nullptr)
         return;
 
         if(head->data==value){
@@ -55,39 +58,40 @@ class LinkedList{
         }
 
         Node<T>* temp = head;
-        while(temp->next!=NULL && temp->next->data !=value){
+        while(temp->next!=nullptr && temp->next->data !=value){
             temp=temp->next;
         }
 
-        if(temp->next != NULL){
+        if(temp->next != nullptr){
             Node<T>* deltnode = temp->next;
             temp->next = temp->next->next;
             delete deltnode;
         }
     }
 
+    //remove last node
     void pop(){
-        if(head == NULL)
+        if(head == nullptr)
         return;
 
-        if(head->next == NULL){
+        if(head->next == nullptr){
             delete head;
-            head = NULL;
+            head = nullptr;
             return;
         }
 
         Node<T>*temp = head;
-        while(temp->next->next != NULL){
+        while(temp->next->next != nullptr){
             temp = temp->next;
         }
 
         delete temp->next;
-        temp->next=NULL;
+        temp->next=nullptr;
     }
 
     void display(){
         Node<T>* temp = head;
-        while(temp != NULL){
+        while(temp != nullptr){
             cout<<temp->data<<" ";
             temp = temp->next;
         }
