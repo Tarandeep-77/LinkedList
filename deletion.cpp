@@ -2,112 +2,159 @@
 using namespace std;
 
 template <typename T>
-class Node{
-	public:
+class Node
+{
+public:
     T data;
-    Node* next;
+    Node *next;
 
-    Node(int value){
+    Node(int value)
+    {
         data = value;
         next = nullptr;
     }
 };
 
 template <typename T>
-class LinkedList{
-    private:
-    Node<T>* head;
+class LinkedList
+{
+private:
+    Node<T> *head;
 
-    public:
-    LinkedList(){
+public:
+    LinkedList()
+    {
         head = nullptr;
     }
+    ~LinkedList()
+    {
+        Node<T> *temp = head;
+        while (temp != nullptr)
+        {
+            Node<T> *next = temp->next;
+            delete temp;
+            temp = next;
+        }
+    }
 
-      void insertAtEnd(int value){
-        Node<T>* newNode = new Node<T>(value);
-        if(head==nullptr){
+    void insertAtEnd(int value)
+    {
+        Node<T> *newNode = new Node<T>(value);
+        if (head == nullptr)
+        {
             head = newNode;
         }
-        else{
-            Node<T>* temp = head;
-            while(temp->next != nullptr){
+        else
+        {
+            Node<T> *temp = head;
+            while (temp->next != nullptr)
+            {
                 temp = temp->next;
             }
             temp->next = newNode;
+        }
     }
-}
 
-    void deltAtBeg(){
-        if(head == nullptr){
-            cout<<"List in empty.";
+    void deltAtBeg()
+    {
+        if (head == nullptr)
+        {
+            cout << "List in empty.";
             return;
         }
-        Node<T>* temp = head;
+        Node<T> *temp = head;
         head = head->next;
         delete temp;
     }
 
-    void deltAtEnd(){
-        if(head==nullptr){
+    void deltAtEnd()
+    {
+        if (head == nullptr)
+        {
             return;
         }
 
-        if(head->next == nullptr){
+        if (head->next == nullptr)
+        {
             delete head;
             head = nullptr;
-            return; 
+            return;
         }
 
-        Node<T>* temp = head;
-        while(temp->next->next != nullptr){
+        Node<T> *temp = head;
+        while (temp->next->next != nullptr)
+        {
             temp = temp->next;
         }
         delete temp->next;
         temp->next = nullptr;
     }
 
-    void deltAtPosition(int position){
-        if(head == nullptr){
+    void deltAtPosition(int position)
+    {
+        if (head == nullptr)
+        {
             return;
         }
 
-        if(position==1){
-            Node<T>*temp = head;
+        if (position == 1)
+        {
+            Node<T> *temp = head;
             head = head->next;
             delete temp;
             return;
         }
 
-        Node<T>* temp = head;
-        int count=1;
-        while(temp!=nullptr && count<position-1){
+        Node<T> *temp = head;
+        int count = 1;
+        while (temp != nullptr && count < position - 1)
+        {
             temp = temp->next;
             count++;
         }
 
-        if(temp==nullptr || temp->next == nullptr){
-            cout<<"Invalid position!";
+        if (temp == nullptr || temp->next == nullptr)
+        {
+            cout << "Invalid position!";
             return;
         }
 
-        Node<T>* todelt = temp->next;
+        Node<T> *todelt = temp->next;
         temp->next = temp->next->next;
         delete todelt;
     }
+    Node<T> *getPointer(int index)
+    {
+        Node<T> *temp = head;
+        int count = 0;
 
-
-    void display(){
-        Node<T>*temp = head;
-        while(temp != nullptr){
-            cout<<temp->data<<"  ";
-            temp=temp->next;
+        while (temp != nullptr)
+        {
+            if (count == index)
+            {
+                return temp;
+            }
+            temp = temp->next;
+            count++;
         }
-        cout<<endl;
+
+        return nullptr;
     }
 
+    void display()
+    {
+        Node<T> *temp = head;
+        while (temp != nullptr)
+        {
+            cout << temp->data << "  ";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
 };
 
-int main(){
+int main()
+{
     LinkedList<int> list;
 
     list.insertAtEnd(10);
@@ -126,8 +173,17 @@ int main(){
     // list.display();
 
     list.deltAtPosition(3);
-    cout<<"delete at particular position:";
+    cout << "delete at particular position:";
     list.display();
 
+    Node<int> *ptr = list.getPointer(2);
+    if (ptr)
+    {
+        cout << "Node at index 2: " << ptr->data << endl;
+    }
+    else
+    {
+        cout << "Index out of bounds!" << endl;
+    }
     return 0;
 }

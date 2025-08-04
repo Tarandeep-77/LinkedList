@@ -24,6 +24,15 @@ class LinkedList{
     LinkedList(){
         head = nullptr;
     }
+    ~LinkedList() {
+    Node<T>* temp = head;
+    while (temp != nullptr) {
+        Node<T>* next = temp->next;
+        delete temp;
+        temp = next;
+    }
+}
+
 
     void insertAtBeg(int value){
         Node<T>* newNode = new Node<T>(value);
@@ -68,6 +77,21 @@ class LinkedList{
         temp->next = newNode;
     }
 
+     Node<T>* getPointer(int index) {
+        Node<T>* temp = head;
+        int count = 0;
+
+        while (temp != nullptr) {
+            if (count == index) {
+                return temp;
+            }
+            temp = temp->next;
+            count++;
+        }
+
+        return nullptr;
+    }
+
     void display(){
         Node<T>* temp = head;
         while(temp!=nullptr){
@@ -95,5 +119,11 @@ int main(){
     list.display();
 
     list.insertAtBeg(1);
+    Node<int>* ptr = list.getPointer(2);
+    if (ptr) {
+        cout << "Node at index 2: " << ptr->data << endl;
+    } else {
+        cout << "Index out of bounds!" << endl;
+    }
     return 0;
 }
